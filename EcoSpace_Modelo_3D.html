@@ -1,16 +1,16 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="theme-color" content="#111110"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Eco Space · Modelo 3D</title>
 <link rel="icon" href="marca/icono_app_negro.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-:root{--ink:#111110;--mut:#6d6a63;--line:rgba(17,17,16,.14);--paper:rgba(247,246,242,.92);--acc:#2fb45a}
+:root{--ink:#f4f3ee;--mut:#a29f97;--line:rgba(255,255,255,.16);--paper:rgba(17,17,16,.86);--acc:#2fb45a}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#b9cfe0;color:var(--ink);font:13px/1.45 "Archivo","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 #host{position:fixed;inset:0}#host canvas{display:block;width:100%;height:100%;touch-action:none}
 #load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;color:#34424d;font-size:13px;letter-spacing:.04em}
 .tag{position:fixed;left:calc(18px + env(safe-area-inset-left));top:calc(18px + env(safe-area-inset-top));display:flex;gap:14px;align-items:center;background:var(--paper);backdrop-filter:blur(8px);padding:10px 16px 10px 10px;max-width:380px;box-shadow:0 1px 0 rgba(17,17,16,.06),0 10px 30px -12px rgba(17,17,16,.25)}
-.back{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:17px;background:#fff}.back:hover{border-color:var(--ink)}
+.back{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:17px;background:#1c1c1b}.back:hover{border-color:var(--ink)}
 .tag b{display:flex;align-items:baseline;font:600 19px/1 "Archivo",Arial,sans-serif;letter-spacing:-.04em}.tag b svg{width:.66em;height:.66em;margin:0 .2em 0 .02em;transform:translateY(.04em)}
 .tag span{display:block;color:var(--mut);font:400 11px/1.35 "IBM Plex Mono",Consolas,monospace;margin-top:5px}
-.vbtn{position:fixed;right:calc(18px + env(safe-area-inset-right));top:calc(18px + env(safe-area-inset-top));display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:#111110;color:#fff;text-decoration:none;font:600 13px/1 "Archivo",Arial,sans-serif}.vbtn:active{transform:scale(.97)}.vbtn svg{width:12px;height:12px}
+.vbtn{position:fixed;right:calc(18px + env(safe-area-inset-right));top:calc(18px + env(safe-area-inset-top));display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:#f4f3ee;color:#111110;text-decoration:none;font:600 13px/1 "Archivo",Arial,sans-serif}.vbtn:active{transform:scale(.97)}.vbtn svg{width:12px;height:12px}
 .hint .t{display:none}
 .hint{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));background:var(--paper);backdrop-filter:blur(8px);padding:8px 12px;font-size:11.5px;color:var(--mut)}
 /* ── cubo de vistas ─────────────────────────────────────────── */
@@ -26,7 +26,7 @@
 .f.bot i{cursor:default}.f.bot i:hover{background:none}
 #ring{position:absolute;inset:0;pointer-events:none;z-index:1}#ring ellipse{fill:rgba(250,249,246,.55);stroke:rgba(17,17,17,.45);stroke-width:1}
 #card{position:absolute;inset:0;pointer-events:none;z-index:3}#card b{position:absolute;font:700 10.5px/1 Arial,sans-serif;color:#111;transform:translate(-50%,-50%);text-shadow:0 0 3px #fff,0 0 3px #fff}
-#vlbl{position:absolute;left:36px;top:0;line-height:28px;padding:0 9px!important;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#111;background:var(--paper);padding:3px 7px;white-space:nowrap}#vlbl:empty{display:none}
+#vlbl{position:absolute;left:36px;top:0;line-height:28px;padding:0 9px!important;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--paper);padding:3px 7px;white-space:nowrap}#vlbl:empty{display:none}
 #homeb{position:absolute;left:0;top:0;width:28px;height:28px;border:1px solid var(--line);background:var(--paper);cursor:pointer;display:grid;place-items:center;padding:0}
 #homeb:hover{border-color:var(--ink)}#homeb svg{width:15px;height:15px}
 @media (pointer:coarse){.hint .m{display:none}.hint .t{display:inline}}
@@ -42,7 +42,7 @@
 <div class="hint"><span class="m">Arrastra para girar · rueda para acercar · clic derecho para desplazar</span><span class="t">Un dedo: girar · dos dedos: acercar y desplazar</span></div>
 <div id="nav">
   <div id="cubo"><svg id="ring" viewBox="0 0 180 180"><ellipse id="ell" cx="90" cy="90" rx="78" ry="30"/></svg><div id="stage"><div id="cube"></div></div><div id="card"></div></div>
-  <div id="vlbl"></div><button id="homeb" title="Vista general (isométrica)"><svg viewBox="0 0 16 16" fill="none" stroke="#111" stroke-width="1.5"><path d="M2 8 8 2.5 14 8M4 6.5V14h8V6.5"/></svg></button>
+  <div id="vlbl"></div><button id="homeb" title="Vista general (isométrica)"><svg viewBox="0 0 16 16" fill="none" stroke="#f4f3ee" stroke-width="1.5"><path d="M2 8 8 2.5 14 8M4 6.5V14h8V6.5"/></svg></button>
 </div>
 <script src="assets/eco_loader.js"></script>
 <script>

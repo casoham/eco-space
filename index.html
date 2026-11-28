@@ -8,14 +8,14 @@
 <meta property="og:title" content="Eco Space · Distrito de Movilidad Verde">
 <meta property="og:description" content="Un parque de 2 880 m² trazado entre dos curvas. Explora el modelo 3D.">
 <meta property="og:image" content="assets/img/modelo_poster.jpg">
-<meta name="theme-color" content="#f7f6f2">
+<meta name="theme-color" content="#111110">
 <link rel="icon" href="marca/icono_app_negro.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Eco Space · dirección B «editorial de estudio»: imagen a todo lo ancho, franja de datos, mucho blanco */
 :root{
-  --blanco:#f7f6f2;--papel:#fff;--negro:#111110;--gris:#6d6a63;--linea:#dedbd3;
+  --blanco:#111110;--papel:#191918;--negro:#f4f3ee;--gris:#9b988f;--linea:#2d2d2a;color-scheme:dark;
   --corcho:#b98a5a;--terracota:#b8653f;--verde:#2fb45a;
   --f:"Archivo","Segoe UI",Arial,sans-serif;--m:"IBM Plex Mono",Consolas,monospace;
   --pad:max(16px,env(safe-area-inset-left,0px));--gut:clamp(16px,4vw,56px);--max:1360px;
@@ -44,14 +44,14 @@ a:hover .wm .blade{transform:rotate(-12deg)}
 .btn:focus-visible{outline:2px solid var(--verde);outline-offset:3px}
 .btn .dot{width:9px;height:9px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 0 rgba(47,180,90,.6);animation:latido 2.4s var(--ease) infinite}
 @keyframes latido{0%{box-shadow:0 0 0 0 rgba(47,180,90,.55)}70%,100%{box-shadow:0 0 0 10px rgba(47,180,90,0)}}
-.btn.p{background:var(--negro);color:var(--papel)}.btn.p:hover{background:#2b2b29}
+.btn.p{background:var(--negro);color:var(--papel)}.btn.p:hover{background:#fff}
 .btn.w{background:var(--papel);color:var(--negro)}.btn.w:hover{background:var(--blanco)}
 .btn.o{border-color:currentColor;color:inherit;background:transparent}.btn.o:hover{background:rgba(255,255,255,.12)}
 .btn svg{width:16px;height:16px}
 
 /* cabecera */
-header{position:fixed;top:0;left:0;right:0;z-index:30;padding-top:env(safe-area-inset-top,0px);color:var(--papel);transition:background-color .35s,color .35s,box-shadow .35s}
-header.solid{background:rgba(247,246,242,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);color:var(--negro);box-shadow:0 1px 0 var(--linea)}
+header{position:fixed;top:0;left:0;right:0;z-index:30;padding-top:env(safe-area-inset-top,0px);color:#fff;transition:background-color .35s,color .35s,box-shadow .35s}
+header.solid{background:rgba(17,17,16,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);color:var(--negro);box-shadow:0 1px 0 var(--linea)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
 .brand{text-decoration:none;font-size:25px;display:flex;align-items:center;min-height:44px}
 nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px)}
@@ -59,13 +59,13 @@ nav a{text-decoration:none;font:500 13px/1 var(--m);letter-spacing:.08em;text-tr
 nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 nav a:hover{opacity:1}nav a:not(.btn):hover::after,nav a.on::after{transform:scaleX(1)}
 nav .btn{--h:40px;padding:0 18px;font-size:13px;opacity:1}
-header:not(.solid) nav .btn{background:var(--papel);color:var(--negro)}
+header:not(.solid) nav .btn{background:#f4f3ee;color:#111110}
 #menub{display:none;width:44px;height:44px;background:none;border:0;color:inherit;cursor:pointer;place-items:center}
 #menub span{display:block;width:22px;height:1.5px;background:currentColor;margin:5px auto;transition:transform .3s var(--ease),opacity .2s}
 #menub[aria-expanded=true] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}#menub[aria-expanded=true] span:nth-child(2){opacity:0}#menub[aria-expanded=true] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
 
 /* portada */
-.hero{position:relative;height:min(100svh,62vw);min-height:560px;background:#3a3b38;overflow:hidden;color:var(--papel)}
+.hero{position:relative;height:min(100svh,62vw);min-height:560px;background:#3a3b38;overflow:hidden;color:#fff}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,16,.5) 0%,rgba(17,17,16,0) 26%,rgba(17,17,16,0) 45%,rgba(17,17,16,.72) 100%);pointer-events:none}
 .hero .hin{position:absolute;left:0;right:0;bottom:clamp(28px,6vw,72px);z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
@@ -93,11 +93,11 @@ section{padding:clamp(88px,11vw,150px) 0 0}
 .intro{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding-top:clamp(64px,8vw,110px)}
 
 /* modelo y video */
-.stage{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#1a1a19;overflow:hidden;color:var(--papel);text-decoration:none;isolation:isolate}
+.stage{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#1a1a19;overflow:hidden;color:#fff;text-decoration:none;isolation:isolate}
 .stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .stage:hover img,.stage:hover video{transform:scale(1.025)}
 .stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(17,17,16,0) 40%,rgba(17,17,16,.45) 100%);pointer-events:none}
-.stage .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:96px;height:96px;border-radius:50%;background:var(--papel);color:var(--negro);display:grid;place-items:center;transition:transform .3s var(--ease)}
+.stage .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:96px;height:96px;border-radius:50%;background:#f4f3ee;color:#111110;display:grid;place-items:center;transition:transform .3s var(--ease)}
 .stage:hover .play{transform:translate(-50%,-50%) scale(1.06)}
 .stage .play svg{width:26px;height:26px;margin-left:4px}
 .stage .tag{position:absolute;left:20px;top:20px;z-index:2;font:500 11.5px/1 var(--m);letter-spacing:.1em;text-transform:uppercase;background:rgba(17,17,16,.7);padding:9px 12px;backdrop-filter:blur(6px)}
@@ -126,7 +126,7 @@ section{padding:clamp(88px,11vw,150px) 0 0}
 .ver{display:grid;gap:16px}
 .ver .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:baseline}
 .ver .row span{font-size:15px}.ver .row b{font:600 20px/1 var(--f);font-variant-numeric:tabular-nums}
-.ver .bar{grid-column:1/-1;height:6px;background:var(--blanco);position:relative;overflow:hidden}
+.ver .bar{grid-column:1/-1;height:6px;background:var(--linea);position:relative;overflow:hidden}
 .ver .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--negro);width:var(--w);transform-origin:left;transition:transform 1.4s var(--ease)}
 .ver .bar::after{content:"";position:absolute;top:-3px;bottom:-3px;left:100%;width:1px;background:var(--terracota)}
 .ver .lim{font:500 11px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--gris);display:flex;justify-content:space-between}
@@ -134,7 +134,7 @@ section{padding:clamp(88px,11vw,150px) 0 0}
 /* láminas */
 .lams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .lam{margin:0;cursor:zoom-in}
-.lam .fr{background:var(--papel);aspect-ratio:1870/1210;overflow:hidden;outline:1px solid rgba(17,17,16,.08);outline-offset:-1px}
+.lam .fr{background:var(--papel);aspect-ratio:1870/1210;overflow:hidden;outline:1px solid rgba(255,255,255,.08);outline-offset:-1px}
 .lam img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .lam:hover img{transform:scale(1.04)}
 .lam figcaption{padding-top:12px;display:grid;gap:4px}
@@ -149,23 +149,23 @@ section{padding:clamp(88px,11vw,150px) 0 0}
 .pc .top b{font:600 15px/1.2 var(--f)}.pc .top span{font:500 13px/1 var(--m);color:var(--gris)}
 .pc svg{width:100%;height:120px}
 .pc small{font:400 12px/1.3 var(--m);color:var(--gris)}
-.sl{fill:#ecebe6;stroke:var(--negro);stroke-width:.8}.pc:hover .sl{fill:var(--corcho)}
+.sl{fill:#2a2a27;stroke:var(--negro);stroke-width:.8}.pc:hover .sl{fill:var(--corcho)}
 .ax{stroke:var(--terracota);stroke-width:1;stroke-dasharray:4 3}
 
 /* equipo y pie */
 .team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--linea);border:1px solid var(--linea)}
 .team div{background:var(--papel);padding:22px 18px;display:grid;gap:8px;align-content:start}
 .team b{font:600 18px/1.2 var(--f);letter-spacing:-.01em}.team span{font-size:14px;color:var(--gris)}
-footer{margin-top:clamp(96px,12vw,160px);background:var(--negro);color:var(--blanco);padding:clamp(56px,7vw,96px) 0 calc(32px + env(safe-area-inset-bottom,0px))}
+footer{margin-top:clamp(96px,12vw,160px);background:#0a0a09;color:#f4f3ee;border-top:1px solid var(--linea);padding:clamp(56px,7vw,96px) 0 calc(32px + env(safe-area-inset-bottom,0px))}
 footer .big{font-size:clamp(64px,13vw,200px);line-height:.9;margin-bottom:48px}
 footer .big .wm{font-weight:700}
 footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;font-size:15px}
 footer h4{margin:0 0 12px;font:500 11.5px/1 var(--m);letter-spacing:.1em;text-transform:uppercase;color:#9b988f}
-footer p{margin:0 0 6px;color:#d9d7d0}footer a{color:var(--blanco);text-decoration:none;border-bottom:1px solid #4a4a47}footer a:hover{border-color:var(--blanco)}
+footer p{margin:0 0 6px;color:#d9d7d0}footer a{color:#f4f3ee;text-decoration:none;border-bottom:1px solid #4a4a47}footer a:hover{border-color:#f4f3ee}
 footer .legal{border-top:1px solid #2c2c2a;margin-top:48px;padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:400 12px/1.5 var(--m);color:#9b988f}
 
 /* botón fijo en móvil */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));display:none;gap:10px;background:linear-gradient(180deg,rgba(247,246,242,0),rgba(247,246,242,.96) 38%);transform:translateY(110%);transition:transform .45s var(--ease)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));display:none;gap:10px;background:linear-gradient(180deg,rgba(17,17,16,0),rgba(17,17,16,.94) 38%);transform:translateY(110%);transition:transform .45s var(--ease)}
 .dock.on{transform:none}.dock .btn{flex:1;justify-content:center}
 
 /* visor de láminas */
@@ -175,7 +175,7 @@ footer .legal{border-top:1px solid #2c2c2a;margin-top:48px;padding-top:18px;disp
 #lb .bar b{font:600 15px/1.2 var(--f)}
 #lb .bar button,#lb .bar a{font:500 12px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--negro);background:var(--papel);border:1px solid var(--linea);height:40px;min-width:40px;padding:0 12px;cursor:pointer;display:inline-grid;place-items:center;text-decoration:none;margin-left:6px}
 #lb .bar button:hover,#lb .bar a:hover{border-color:var(--negro)}
-#lb .vp{flex:1;overflow:hidden;position:relative;cursor:grab;touch-action:none;background:#ecebe6}
+#lb .vp{flex:1;overflow:hidden;position:relative;cursor:grab;touch-action:none;background:#1f1f1d}
 #lb .vp img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;box-shadow:0 20px 60px rgba(17,17,16,.18)}
 
 /* entradas */
@@ -253,7 +253,7 @@ footer .legal{border-top:1px solid #2c2c2a;margin-top:48px;padding-top:18px;disp
       <p class="rv" style="--d:180ms">Un parque lineal con ciclovía y plaza cultural, trazado entre dos curvas y construido a escala 1:200.</p>
     </div>
     <div class="cta rv" style="--d:280ms">
-      <a class="btn w" href="EcoSpace_Modelo_3D.html"><span class="dot" aria-hidden="true"></span>Explorar en 3D</a>
+      <a class="btn p" href="EcoSpace_Modelo_3D.html"><span class="dot" aria-hidden="true"></span>Explorar en 3D</a>
       <a class="btn o" href="#video" data-play><svg aria-hidden="true"><use href="#play"/></svg>Ver video · 1 min</a>
     </div>
   </div>
@@ -290,7 +290,7 @@ footer .legal{border-top:1px solid #2c2c2a;margin-top:48px;padding-top:18px;disp
   <a class="stage rv" href="EcoSpace_Modelo_3D.html" aria-label="Abrir el modelo 3D interactivo">
     <img src="assets/img/hero.jpg" alt="Vista aérea del modelo 3D de Eco Space con su entorno urbano" loading="lazy">
     <span class="tag">Interactivo · funciona en celular</span>
-    <span class="go"><span class="btn w"><span class="dot" aria-hidden="true"></span>Abrir el modelo 3D</span></span>
+    <span class="go"><span class="btn p"><span class="dot" aria-hidden="true"></span>Abrir el modelo 3D</span></span>
   </a>
 </div></section>
 
@@ -400,12 +400,12 @@ function contar(el) { const n = +el.dataset.n, dec = +(el.dataset.dec || 0), sep
 { const X = x => 40 + x * 9.3, Y = y => 270 - (y + 6.8) * 2.62; let top = [], bot = [], cic = [];
   for (let x = 0; x <= 60; x += 1) { top.push(`${X(x).toFixed(1)},${Y(f(x)).toFixed(1)}`); bot.push(`${X(x).toFixed(1)},${Y(g(x)).toFixed(1)}`); }
   for (let x = 8; x <= 49; x += 1) cic.push(`${X(x).toFixed(1)},${Y(m(x)).toFixed(1)}`);
-  const s = `<line x1="40" y1="${Y(0)}" x2="610" y2="${Y(0)}" stroke="#dedbd3"/><line x1="40" y1="20" x2="40" y2="280" stroke="#dedbd3"/>
+  const s = `<line x1="40" y1="${Y(0)}" x2="610" y2="${Y(0)}" stroke="#3a3a37"/><line x1="40" y1="20" x2="40" y2="280" stroke="#3a3a37"/>
    <polygon points="${top.join(' ')} ${bot.slice().reverse().join(' ')}" fill="#b98a5a" fill-opacity="0" class="reg"/>
-   <polyline points="${top.join(' ')}" fill="none" stroke="#111110" stroke-width="2" class="ln"/>
-   <polyline points="${bot.join(' ')}" fill="none" stroke="#111110" stroke-width="2" class="ln"/>
+   <polyline points="${top.join(' ')}" fill="none" stroke="#f4f3ee" stroke-width="2" class="ln"/>
+   <polyline points="${bot.join(' ')}" fill="none" stroke="#f4f3ee" stroke-width="2" class="ln"/>
    <polyline points="${cic.join(' ')}" fill="none" stroke="#b8653f" stroke-width="5" stroke-linecap="round" class="ln"/>
-   <g font-family="IBM Plex Mono,Consolas,monospace" font-size="12" fill="#6d6a63"><text x="${X(26)}" y="${Y(f(25)) - 10}">f(x)</text><text x="${X(50)}" y="${Y(g(50)) + 20}">g(x)</text><text x="${X(33)}" y="${Y(m(33)) - 12}" fill="#b8653f">m(x)</text>
+   <g font-family="IBM Plex Mono,Consolas,monospace" font-size="12" fill="#9b988f"><text x="${X(26)}" y="${Y(f(25)) - 10}">f(x)</text><text x="${X(50)}" y="${Y(g(50)) + 20}">g(x)</text><text x="${X(33)}" y="${Y(m(33)) - 12}" fill="#b8653f">m(x)</text>
    <text x="${X(0) + 6}" y="${Y(40) - 8}">(0, 40)</text><text x="${X(60) - 70}" y="${Y(-6.8) + 16}">(60, −6.8)</text></g>`;
   $('figArea').innerHTML = s; }
 // ── figura del volumen: medio perfil h(x) + reflejo y eje
@@ -415,11 +415,11 @@ function contar(el) { const n = +el.dataset.n, dec = +(el.dataset.dec || 0), sep
     P.forEach(q => { const n = q.R.length; for (let i = 0; i < n; i++) pts.push([q.R[i], q.a + (q.b - q.a) * i / (n - 1)]); });
     const half = s => pts.map(p => `${(cx + s * p[0] * k).toFixed(1)},${(by - p[1] * k).toFixed(1)}`).join(' ');
     svg.innerHTML = `<polygon points="${cx},${by} ${half(1)} ${cx},${by - h * k}" fill="#b98a5a" fill-opacity="0" class="reg"/>
-      <polygon points="${cx},${by} ${half(-1)} ${cx},${by - h * k}" fill="#ecebe6" fill-opacity="0" class="reg"/>
-      <polyline points="${half(1)}" fill="none" stroke="#111110" stroke-width="2" class="ln"/><polyline points="${half(-1)}" fill="none" stroke="#111110" stroke-width="1" stroke-opacity=".35" class="ln"/>
+      <polygon points="${cx},${by} ${half(-1)} ${cx},${by - h * k}" fill="#2a2a27" fill-opacity="0" class="reg"/>
+      <polyline points="${half(1)}" fill="none" stroke="#f4f3ee" stroke-width="2" class="ln"/><polyline points="${half(-1)}" fill="none" stroke="#f4f3ee" stroke-width="1" stroke-opacity=".35" class="ln"/>
       <line x1="${cx}" y1="14" x2="${cx}" y2="292" class="ax"/><text x="${cx + 8}" y="22" font-family="IBM Plex Mono,Consolas,monospace" font-size="12" fill="#b8653f">eje</text>`; } }
 const prepDraw = el => el.querySelectorAll('.ln').forEach(p => { const L = p.getTotalLength ? p.getTotalLength() : 1000; p.style.strokeDasharray = L; p.style.strokeDashoffset = calma ? 0 : L; });
-const runDraw = el => { el.querySelectorAll('.ln').forEach(p => p.style.strokeDashoffset = 0); el.querySelectorAll('.reg').forEach(p => p.setAttribute('fill-opacity', p.getAttribute('fill') === '#ecebe6' ? '.9' : '.55')); };
+const runDraw = el => { el.querySelectorAll('.ln').forEach(p => p.style.strokeDashoffset = 0); el.querySelectorAll('.reg').forEach(p => p.setAttribute('fill-opacity', p.getAttribute('fill') === '#2a2a27' ? '.9' : '.55')); };
 document.querySelectorAll('.draw').forEach(prepDraw);
 document.querySelectorAll('.ver .bar i').forEach(i => i.style.transform = calma ? 'none' : 'scaleX(0)');
 

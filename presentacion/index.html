@@ -10,10 +10,10 @@
 <style>
 /* Concepto: el parque se dibuja, se integra y se construye. Cada diapositiva agrega una capa de la maqueta.
    Transición: una capa de corcho se tiende sobre la mesa y deja ver la siguiente. */
-:root{--blanco:#f7f6f2;--papel:#fff;--negro:#111110;--gris:#6d6a63;--linea:#dedbd3;--corcho:#b98a5a;--terracota:#b8653f;--verde:#2fb45a;
+:root{--blanco:#111110;--papel:#191918;--negro:#f4f3ee;--gris:#9b988f;--linea:#2d2d2a;--corcho:#b98a5a;--terracota:#b8653f;--verde:#2fb45a;
   --f:"Archivo","Segoe UI",Arial,sans-serif;--m:"IBM Plex Mono",Consolas,monospace;--ease:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#0c0c0b;overflow:hidden;-webkit-font-smoothing:antialiased}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-font-smoothing:antialiased}
 #esc{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--blanco);color:var(--negro);font-family:var(--f);overflow:hidden}
 section{position:absolute;inset:0;padding:96px 120px;visibility:hidden}
 section.on{visibility:visible}
@@ -88,14 +88,14 @@ section[data-p] .discos.vis .disco{opacity:1;transform:none}
 #s5 .row span{font:500 30px/1.2 var(--f)}
 #s5 .row span small{display:block;font:500 19px/1.3 var(--m);color:var(--gris);margin-top:6px}
 #s5 .row b{font:700 64px/1 var(--f);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-#s5 .bar{grid-column:1/-1;height:16px;background:#ecebe6;position:relative}
+#s5 .bar{grid-column:1/-1;height:16px;background:#2a2a27;position:relative}
 #s5 .bar i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--negro);transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease) var(--d,0ms)}
 section.on #barras.vis .bar i{transform:none}
 #s5 .bar::after{content:"";position:absolute;right:0;top:-14px;bottom:-14px;width:3px;background:var(--terracota)}
 #s5 .meta{display:flex;justify-content:space-between;font:500 18px/1 var(--m);color:var(--gris);letter-spacing:.08em;text-transform:uppercase}
 #s5 .meta b{color:var(--terracota);font-weight:500}
 #s5 .cierre{position:absolute;right:120px;top:300px;width:470px;display:grid;gap:26px;justify-items:start}
-#s5 .qr{width:300px;height:300px;padding:22px;background:var(--papel);box-shadow:0 1px 0 rgba(17,17,16,.05),0 30px 60px -30px rgba(17,17,16,.35)}
+#s5 .qr{width:300px;height:300px;padding:22px;background:#fff;box-shadow:0 1px 0 rgba(17,17,16,.05),0 30px 60px -30px rgba(17,17,16,.35)}
 #s5 .cierre p{margin:0;font:600 52px/1.02 var(--f);letter-spacing:-.035em}
 #s5 .cierre .url{font:500 20px/1.3 var(--m);color:var(--gris)}
 
@@ -140,7 +140,7 @@ body:hover #ayuda{opacity:.9}
   <div class="ley e" style="--d:300ms">
     <div><i style="background:var(--terracota)"></i>Ciclovía m(x) = (f + g) / 2</div>
     <div><i style="background:var(--negro);height:14px;width:14px;border-radius:50%"></i>Accesos A1–A4</div>
-    <div><i style="background:#fff;border:2px solid var(--negro);height:14px;width:14px;border-radius:50%"></i>90 piezas</div>
+    <div><i style="background:transparent;border:2px solid var(--negro);height:14px;width:14px;border-radius:50%"></i>90 piezas</div>
   </div>
   <svg class="fig" id="g2" viewBox="0 0 1760 720" aria-label="Planta del distrito con la ciclovía"></svg>
 </section>
@@ -152,9 +152,9 @@ body:hover #ayuda{opacity:.9}
   <div class="eq e" style="--d:300ms">A = ∫<sub>0</sub><sup>60</sup> [f(x) − g(x)] dx</div>
   <div class="res e" style="--d:450ms"><span data-contar="2880" data-miles>2 880</span><small>m²</small></div>
   <div class="filas">
-    <div class="fila" data-desde="1"><svg class="ico" viewBox="0 0 150 120"><line class="encoge" x1="6" y1="100" x2="144" y2="100" stroke="#111110" stroke-width="6"/></svg><div><b>97.3 m → 486.5 mm</b><span>Longitud · ÷ k = 200</span></div></div>
+    <div class="fila" data-desde="1"><svg class="ico" viewBox="0 0 150 120"><line class="encoge" x1="6" y1="100" x2="144" y2="100" stroke="#f4f3ee" stroke-width="6"/></svg><div><b>97.3 m → 486.5 mm</b><span>Longitud · ÷ k = 200</span></div></div>
     <div class="fila" data-desde="2"><svg class="ico" viewBox="0 0 150 120"><rect class="encoge" x="20" y="6" width="94" height="94" fill="url(#corcho)"/></svg><div><b>2 880 m² → 720 cm²</b><span>Área · ÷ k² = 40 000</span></div></div>
-    <div class="fila" data-desde="3"><svg class="ico" viewBox="0 0 150 120"><g class="encoge"><path d="M20 30 50 10h70v70l-30 20H20z" fill="#ecebe6" stroke="#111110" stroke-width="3"/><path d="M20 30h70v70M90 30l30-20" fill="none" stroke="#111110" stroke-width="3"/></g></svg><div><b>26.602 m³ → 3.325 cm³</b><span>Volumen · ÷ k³ = 8 000 000</span></div></div>
+    <div class="fila" data-desde="3"><svg class="ico" viewBox="0 0 150 120"><g class="encoge"><path d="M20 30 50 10h70v70l-30 20H20z" fill="#2a2a27" stroke="#f4f3ee" stroke-width="3"/><path d="M20 30h70v70M90 30l30-20" fill="none" stroke="#f4f3ee" stroke-width="3"/></g></svg><div><b>26.602 m³ → 3.325 cm³</b><span>Volumen · ÷ k³ = 8 000 000</span></div></div>
   </div>
 </section>
 
@@ -209,12 +209,12 @@ const P = (a) => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
   for (let x = 0; x <= 60; x += .5) { top.push([X(x), Y(f(x))]); bot.push([X(x), Y(g(x))]); }
   for (let x = 8; x <= 49; x += .5) cic.push([X(x), Y(m(x))]);
   $('g1').innerHTML = `
-   <g stroke="#dedbd3" stroke-width="1.5"><line x1="${X(0)}" y1="20" x2="${X(0)}" y2="900"/><line x1="40" y1="${Y(0)}" x2="800" y2="${Y(0)}"/></g>
+   <g stroke="#3a3a37" stroke-width="1.5"><line x1="${X(0)}" y1="20" x2="${X(0)}" y2="900"/><line x1="40" y1="${Y(0)}" x2="800" y2="${Y(0)}"/></g>
    <polygon class="llena" style="--d:1500ms" points="${P(top)} ${P(bot.slice().reverse())}" fill="url(#corcho)"/>
-   <polyline class="trazo" style="--d:300ms;--t:1.6s" points="${P(top)}" fill="none" stroke="#111110" stroke-width="4"/>
-   <polyline class="trazo" style="--d:500ms;--t:1.4s" points="${P(bot)}" fill="none" stroke="#111110" stroke-width="4"/>
+   <polyline class="trazo" style="--d:300ms;--t:1.6s" points="${P(top)}" fill="none" stroke="#f4f3ee" stroke-width="4"/>
+   <polyline class="trazo" style="--d:500ms;--t:1.4s" points="${P(bot)}" fill="none" stroke="#f4f3ee" stroke-width="4"/>
    <polyline class="trazo" style="--d:2300ms;--t:1.4s" points="${P(cic)}" fill="none" stroke="#b8653f" stroke-width="14" stroke-linecap="round"/>
-   <g font-size="22" fill="#6d6a63" class="llena" style="--d:1800ms">
+   <g font-size="22" fill="#9b988f" class="llena" style="--d:1800ms">
     <text x="${X(28)}" y="${Y(f(25)) - 22}">f(x)</text><text x="${X(44)}" y="${Y(g(44)) + 44}">g(x)</text><text x="${X(30)}" y="${Y(m(30)) - 26}" fill="#b8653f">m(x)</text>
     <text x="${X(0) - 84}" y="${Y(40) + 50}">(0, 40)</text><text x="${X(60) - 150}" y="${Y(-6.8) + 40}">(60, −6.8)</text>
     <text x="${X(17)}" y="${Y(42)}" style="font-family:Archivo,Arial;font-weight:700;font-size:64px;letter-spacing:-2px" fill="#111110">2 880 m²</text></g>`; }
@@ -225,18 +225,18 @@ const P = (a) => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
   for (let x = 0; x <= 60; x += .5) ter.push(Pp(x, f(x))); for (let x = 60; x >= 0; x -= .5) ter.push(Pp(x, g(x)));
   const cic = []; for (let x = E.domM[0]; x <= E.domM[1] + 1e-9; x += .5) cic.push(Pp(x, m(x)));
   const ret = E.ret.map(c => { const [u, v] = Pp(c[0], c[1]); return `<circle cx="${u}" cy="${v}" r="${E.rRet * S}" fill="none" stroke="#b8653f" stroke-width="${E.ancho * S * .8}"/>`; }).join('');
-  const acc = E.accesos.map((a, i) => { const [u, v] = Pp(a.p[0], a.p[1]); return `<g data-p2="1" style="transition-delay:${i * 120}ms"><circle cx="${u}" cy="${v}" r="20" fill="#111110"/><text x="${u}" y="${v + 7}" text-anchor="middle" fill="#fff" font-size="17" font-weight="500">${a.id}</text></g>`; }).join('');
+  const acc = E.accesos.map((a, i) => { const [u, v] = Pp(a.p[0], a.p[1]); return `<g data-p2="1" style="transition-delay:${i * 120}ms"><circle cx="${u}" cy="${v}" r="20" fill="#f4f3ee"/><text x="${u}" y="${v + 7}" text-anchor="middle" fill="#111110" font-size="17" font-weight="500">${a.id}</text></g>`; }).join('');
   const its = E.items.map((it, i) => { const [u, v] = Pp(it.x, it.y); return `<circle data-p2="2" style="transition-delay:${(i % 30) * 25}ms" cx="${u}" cy="${v}" r="${it.t === 'Árbol B' ? 9 : 6}" fill="${it.t === 'Árbol B' ? '#2fb45a' : it.t === 'Personita B' ? '#111110' : '#fff'}" stroke="#111110" stroke-width="1.6"/>`; }).join('');
   const sv = [Pp(E.sv[0][0], E.sv[0][1]), Pp(E.sv[1][0], E.sv[1][1])];
   $('g2').innerHTML = `
-   <polygon points="${P(poly(E.ctx.avenida))}" fill="#3a3a38"/><polygon points="${P(poly(E.ctx.escuela))}" fill="#e4e2dc" stroke="#c9c6bd" stroke-width="2"/>
-   <g font-family="IBM Plex Mono,Consolas,monospace" font-size="20" letter-spacing="2" fill="#6d6a63"><text x="${Pp(-8, 20)[0]}" y="${Pp(-8, 20)[1]}" fill="#f1efe9" transform="rotate(-38 ${Pp(-8, 20)[0]} ${Pp(-8, 20)[1]})">AVENIDA</text><text x="${Pp(57, 32)[0]}" y="${Pp(57, 32)[1]}">ESCUELA</text></g>
-   <polygon class="llena" style="--d:200ms" points="${P(ter)}" fill="url(#corcho)" stroke="#111110" stroke-width="2.5"/>
+   <polygon points="${P(poly(E.ctx.avenida))}" fill="#3a3a38"/><polygon points="${P(poly(E.ctx.escuela))}" fill="#262624" stroke="#3a3a37" stroke-width="2"/>
+   <g font-family="IBM Plex Mono,Consolas,monospace" font-size="20" letter-spacing="2" fill="#9b988f"><text x="${Pp(-8, 20)[0]}" y="${Pp(-8, 20)[1]}" fill="#f1efe9" transform="rotate(-38 ${Pp(-8, 20)[0]} ${Pp(-8, 20)[1]})">AVENIDA</text><text x="${Pp(57, 32)[0]}" y="${Pp(57, 32)[1]}">ESCUELA</text></g>
+   <polygon class="llena" style="--d:200ms" points="${P(ter)}" fill="url(#corcho)" stroke="#f4f3ee" stroke-width="2.5"/>
    <line x1="${sv[0][0]}" y1="${sv[0][1]}" x2="${sv[1][0]}" y2="${sv[1][1]}" stroke="#fff" stroke-width="${E.send * S}" class="llena" style="--d:500ms"/>
    <polyline class="trazo" style="--d:700ms;--t:2s" points="${P(cic)}" fill="none" stroke="#b8653f" stroke-width="${E.ancho * S}" stroke-linejoin="round" stroke-linecap="round"/>
    <g class="llena" style="--d:2200ms">${ret}<polyline class="marcha" points="${P(cic)}" fill="none" stroke="#f1d2c0" stroke-width="3"/></g>
    ${its}${acc}
-   <text x="1560" y="60" font-size="26" font-weight="700" font-family="Archivo,Arial" fill="#111110" text-anchor="end">N →</text>`; }
+   <text x="1560" y="60" font-size="26" font-weight="700" font-family="Archivo,Arial" fill="#f4f3ee" text-anchor="end">N →</text>`; }
 
 // ── 4 · perfil h(x) y sólido por discos
 { const Q = E.perfiles['Carrusel']; let h = 0, R = 0; const pts = [];
@@ -246,16 +246,16 @@ const P = (a) => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
   const half = pts.map(p => [cx + p[0] * k, by - p[1] * k]);
   let discos = ''; const N = 44;
   for (let i = 0; i < N; i++) { const y = (i + .5) * h / N, r = Rat(y) * k, yy = by - y * k, dy = h / N * k;
-    discos += `<g class="disco" style="transition-delay:${i * 45}ms"><rect x="${cx - r}" y="${yy - dy / 2}" width="${2 * r}" height="${dy}" fill="#ecebe6"/><ellipse cx="${cx}" cy="${yy - dy / 2}" rx="${r}" ry="${r * ry}" fill="#fff" stroke="#111110" stroke-width="1.2"/></g>`; }
+    discos += `<g class="disco" style="transition-delay:${i * 45}ms"><rect x="${cx - r}" y="${yy - dy / 2}" width="${2 * r}" height="${dy}" fill="#2a2a27"/><ellipse cx="${cx}" cy="${yy - dy / 2}" rx="${r}" ry="${r * ry}" fill="#1c1c1b" stroke="#f4f3ee" stroke-width="1.2"/></g>`; }
   $('g4').innerHTML = `
    <line x1="${cx}" y1="40" x2="${cx}" y2="${by + 50}" stroke="#b8653f" stroke-width="3" stroke-dasharray="12 9"/>
    <text x="${cx + 14}" y="56" font-size="22" fill="#b8653f">eje de giro</text>
    <g class="discos" data-desde="1" style="opacity:1;transform:none">${discos}</g>
-   <polyline class="trazo" style="--d:600ms;--t:2.2s" points="${cx},${by} ${P(half)} ${cx},${by - h * k}" fill="none" stroke="#111110" stroke-width="5" stroke-linejoin="round"/>
-   <g font-size="22" fill="#6d6a63" class="llena" style="--d:2000ms"><text x="${cx + R * k + 20}" y="${by - .1 * k}">R = 2.5 m</text><text x="${cx + 1.0 * k + 18}" y="${by - 1.1 * k}">h(x)</text><text x="${cx - 24}" y="${by + 40}" text-anchor="end">x = 0</text><text x="${cx - 24}" y="${by - h * k + 8}" text-anchor="end">x = 4 m</text></g>`;
+   <polyline class="trazo" style="--d:600ms;--t:2.2s" points="${cx},${by} ${P(half)} ${cx},${by - h * k}" fill="none" stroke="#f4f3ee" stroke-width="5" stroke-linejoin="round"/>
+   <g font-size="22" fill="#9b988f" class="llena" style="--d:2000ms"><text x="${cx + R * k + 20}" y="${by - .1 * k}">R = 2.5 m</text><text x="${cx + 1.0 * k + 18}" y="${by - 1.1 * k}">h(x)</text><text x="${cx - 24}" y="${by + 40}" text-anchor="end">x = 0</text><text x="${cx - 24}" y="${by - h * k + 8}" text-anchor="end">x = 4 m</text></g>`;
   // asientos: anillo r = 1.7 m, 8 personas
-  let as = `<circle r="50" fill="#ecebe6" stroke="#111110" stroke-width="2"/><circle r="18" fill="#fff" stroke="#111110" stroke-width="2"/><circle r="34" fill="none" stroke="#b98a5a" stroke-width="2" stroke-dasharray="3 4"/>`;
-  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; as += `<circle cx="${(34 * Math.cos(a)).toFixed(1)}" cy="${(34 * Math.sin(a)).toFixed(1)}" r="6.5" fill="#111110"/>`; }
+  let as = `<circle r="50" fill="#2a2a27" stroke="#f4f3ee" stroke-width="2"/><circle r="18" fill="#1c1c1b" stroke="#f4f3ee" stroke-width="2"/><circle r="34" fill="none" stroke="#b98a5a" stroke-width="2" stroke-dasharray="3 4"/>`;
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; as += `<circle cx="${(34 * Math.cos(a)).toFixed(1)}" cy="${(34 * Math.sin(a)).toFixed(1)}" r="6.5" fill="#f4f3ee"/>`; }
   $('asientos').innerHTML = as; }
 
 // QR
