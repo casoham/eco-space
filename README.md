@@ -6,6 +6,7 @@ Sitio del proyecto PBL 3 Ciudad (MAT2001 Cálculo Integral, Sección G3): un par
 - **Modelo 3D interactivo:** `EcoSpace_Modelo_3D.html` (three.js, funciona en celular)
 - **Video de 1 minuto:** `demos/EcoSpace_Video_1min.mp4`
 - **Láminas:** `laminas/` · **Anexo y bitácora de IA:** `docs/`
+- **Presentación del pitch:** `presentacion/` (→ siguiente, ← atrás, N notas, F pantalla completa; respaldo en PDF)
 
 
 ## Datos clave
