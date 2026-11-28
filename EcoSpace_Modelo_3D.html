@@ -1,0 +1,124 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Eco Space · Modelo 3D</title>
+<link rel="icon" href="marca/icono_app_negro.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--ink:#111110;--mut:#6d6a63;--line:rgba(17,17,16,.14);--paper:rgba(247,246,242,.92);--acc:#2fb45a}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#b9cfe0;color:var(--ink);font:13px/1.45 "Archivo","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#host{position:fixed;inset:0}#host canvas{display:block;width:100%;height:100%;touch-action:none}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;color:#34424d;font-size:13px;letter-spacing:.04em}
+.tag{position:fixed;left:calc(18px + env(safe-area-inset-left));top:calc(18px + env(safe-area-inset-top));display:flex;gap:14px;align-items:center;background:var(--paper);backdrop-filter:blur(8px);padding:10px 16px 10px 10px;max-width:380px;box-shadow:0 1px 0 rgba(17,17,16,.06),0 10px 30px -12px rgba(17,17,16,.25)}
+.back{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:17px;background:#fff}.back:hover{border-color:var(--ink)}
+.tag b{display:flex;align-items:baseline;font:600 19px/1 "Archivo",Arial,sans-serif;letter-spacing:-.04em}.tag b svg{width:.66em;height:.66em;margin:0 .2em 0 .02em;transform:translateY(.04em)}
+.tag span{display:block;color:var(--mut);font:400 11px/1.35 "IBM Plex Mono",Consolas,monospace;margin-top:5px}
+.vbtn{position:fixed;right:calc(18px + env(safe-area-inset-right));top:calc(18px + env(safe-area-inset-top));display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:#111110;color:#fff;text-decoration:none;font:600 13px/1 "Archivo",Arial,sans-serif}.vbtn:active{transform:scale(.97)}.vbtn svg{width:12px;height:12px}
+.hint .t{display:none}
+.hint{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));background:var(--paper);backdrop-filter:blur(8px);padding:8px 12px;font-size:11.5px;color:var(--mut)}
+/* ── cubo de vistas ─────────────────────────────────────────── */
+#nav{position:fixed;left:calc(14px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));transform-origin:0 100%;width:180px;height:214px;user-select:none}
+#cubo{position:absolute;left:0;top:34px;width:180px;height:180px}
+#stage{position:absolute;inset:0;perspective:700px;display:grid;place-items:center}
+#cube{z-index:2}
+#cube{width:86px;height:86px;position:relative;transform-style:preserve-3d}
+.f{position:absolute;inset:0;display:grid;grid-template:1fr 2.6fr 1fr/1fr 2.6fr 1fr;background:rgba(250,249,246,.94);border:1px solid #2a2a2a;backface-visibility:hidden}
+.f i{display:block;cursor:pointer}.f i:hover{background:rgba(47,180,90,.45)}
+.f .c{display:grid;place-items:center;font:500 9px/1 "IBM Plex Mono",Consolas,monospace;letter-spacing:.12em;color:#222;text-transform:uppercase;font-style:normal}
+.f.top{background-size:96% 96%;background-position:center;background-repeat:no-repeat}
+.f.bot i{cursor:default}.f.bot i:hover{background:none}
+#ring{position:absolute;inset:0;pointer-events:none;z-index:1}#ring ellipse{fill:rgba(250,249,246,.55);stroke:rgba(17,17,17,.45);stroke-width:1}
+#card{position:absolute;inset:0;pointer-events:none;z-index:3}#card b{position:absolute;font:700 10.5px/1 Arial,sans-serif;color:#111;transform:translate(-50%,-50%);text-shadow:0 0 3px #fff,0 0 3px #fff}
+#vlbl{position:absolute;left:36px;top:0;line-height:28px;padding:0 9px!important;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#111;background:var(--paper);padding:3px 7px;white-space:nowrap}#vlbl:empty{display:none}
+#homeb{position:absolute;left:0;top:0;width:28px;height:28px;border:1px solid var(--line);background:var(--paper);cursor:pointer;display:grid;place-items:center;padding:0}
+#homeb:hover{border-color:var(--ink)}#homeb svg{width:15px;height:15px}
+@media (pointer:coarse){.hint .m{display:none}.hint .t{display:inline}}
+@media (max-width:640px){.vbtn{right:10px;top:10px;height:40px;padding:0 14px}.tag{left:10px;top:10px;padding:6px 12px 6px 6px;max-width:calc(100% - 110px);gap:10px}.tag b{font-size:11px}.tag span{font-size:10.5px}
+ #nav{left:6px;bottom:8px;transform:scale(.82)}.f i:hover{background:none}
+ .hint{left:auto;right:10px;bottom:auto;top:76px;font-size:11px;padding:6px 10px;max-width:calc(100% - 20px)}}
+@media (max-height:480px) and (orientation:landscape){#nav{transform:scale(.7)}.tag span{display:none}.hint{top:auto;bottom:10px}}
+</style></head><body>
+<div id="host"></div><div id="load">Cargando Eco Space…</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hoja" viewBox="0 0 100 100"><g transform="rotate(38 50 50)"><path d="M50 6C79 22 88 58 50 94C12 58 21 22 50 6Z" fill="#2fb45a"/><path d="M50 88V32" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></symbol></svg>
+<div class="tag"><a class="back" href="index.html" title="Volver al sitio" aria-label="Volver al sitio">←</a><div><b>ec<svg aria-hidden="true"><use href="#hoja"/></svg>space</b><span>Modelo 3D · 1:200 · 60 × 97.3 m · 2 880 m²</span></div></div>
+<a class="vbtn" href="index.html#video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11L13.5 8z" fill="currentColor"/></svg>Video</a>
+<div class="hint"><span class="m">Arrastra para girar · rueda para acercar · clic derecho para desplazar</span><span class="t">Un dedo: girar · dos dedos: acercar y desplazar</span></div>
+<div id="nav">
+  <div id="cubo"><svg id="ring" viewBox="0 0 180 180"><ellipse id="ell" cx="90" cy="90" rx="78" ry="30"/></svg><div id="stage"><div id="cube"></div></div><div id="card"></div></div>
+  <div id="vlbl"></div><button id="homeb" title="Vista general (isométrica)"><svg viewBox="0 0 16 16" fill="none" stroke="#111" stroke-width="1.5"><path d="M2 8 8 2.5 14 8M4 6.5V14h8V6.5"/></svg></button>
+</div>
+<script src="assets/eco_loader.js"></script>
+<script>
+EcoLoad('assets/', ['eco_ambiente.js'], (err) => {
+ const $ = id => document.getElementById(id);
+ if (err) { $('load').innerHTML = '<b>No se pudo cargar Eco Space</b><br>' + err.message + '<br>Abre la carpeta completa con Live Server (ver README).'; return; }
+ $('load').remove();
+ const movil = matchMedia('(pointer:coarse)').matches || Math.min(innerWidth, innerHeight) < 600;   // teléfonos: menos resolución y sombras más ligeras para que vaya fluido
+ const core = EcoCore.init($('host'), movil ? { style: 'hum', pixelRatio: Math.min(devicePixelRatio, 1.5), shadow: 2048 } : { style: 'hum' }); window.core = core;
+ // Capas fijas: contexto, entorno urbano y ambiente humano SIEMPRE activos; sin etiquetas, cotas, códigos ni zonas de color.
+ Object.assign(core.flags, { etiquetas: false, cotas: false, codigos: false, zonas: false, contexto: true, entorno: true, ambiente: true }); core.refresh();
+ const T = THREE, cam = core.camera, ctl = core.controls;
+ const V = core.views(), iso = V.iso, tgt = iso.tgt;
+ const dIso = Math.hypot(iso.pos[0] - tgt[0], iso.pos[1] - tgt[1], iso.pos[2] - tgt[2]);
+ const dTop = V.top.pos[1];
+
+ const NOMBRE = { iso: 'Isométrica', top: 'Superior', avenida: 'Desde la avenida', escuela: 'Desde la escuela', sendero: 'Desde el sendero' };
+ // ── icono de Eco Space: el terreno entre f(x) y g(x) con la ciclovía m(x), en planta (x → este, y → norte)
+ const F = EcoCore.F, G = EcoCore.G, M = EcoCore.M, S = x => x.toFixed(1);
+ let top = [], bot = [], cic = [];
+ for (let x = 0; x <= 60; x += 2) { top.push(`${S(x)},${S(-F(x))}`); bot.unshift(`${S(x)},${S(-G(x))}`); }
+ for (let x = 8; x <= 49; x += 1) cic.push(`${S(x)},${S(-M(x))}`);
+ const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -104 68 116"><polygon points="${top.join(' ')} ${bot.join(' ')}" fill="#c49a64" stroke="#111" stroke-width="1.6"/>
+   <polyline points="${cic.join(' ')}" fill="none" stroke="#b8653f" stroke-width="4.5" stroke-linecap="round"/></svg>`;
+
+ // ── cubo: cada cara es una cuadrícula 3 × 3 (centro = cara, bordes = aristas, esquinas = vértices), como en SolidWorks.
+ //    mundo: este = +X, norte = −Z, arriba = +Y. Cada cara declara su normal y sus ejes derecha/arriba en el mundo.
+ const FACES = [
+  { k: 'top', name: '', view: 'top', css: 'rotateX(90deg)', n: [0, 1, 0], r: [1, 0, 0], u: [0, 0, -1] },
+  { k: 'S', name: 'Sendero', view: 'sendero', css: '', n: [0, 0, 1], r: [1, 0, 0], u: [0, 1, 0] },
+  { k: 'N', name: 'Norte', css: 'rotateY(180deg)', n: [0, 0, -1], r: [-1, 0, 0], u: [0, 1, 0] },
+  { k: 'E', name: 'Escuela', view: 'escuela', css: 'rotateY(90deg)', n: [1, 0, 0], r: [0, 0, -1], u: [0, 1, 0] },
+  { k: 'O', name: 'Avenida', view: 'avenida', css: 'rotateY(-90deg)', n: [-1, 0, 0], r: [0, 0, 1], u: [0, 1, 0] },
+  { k: 'bot', name: 'Inferior', css: 'rotateX(-90deg)', n: [0, -1, 0], r: [1, 0, 0], u: [0, 0, 1] } ];
+ const cube = $('cube'), H = 43;
+ FACES.forEach(fc => {
+  const el = document.createElement('div'); el.className = 'f ' + fc.k + (fc.k === 'bot' ? ' bot' : ''); if (fc.k === 'top') el.style.backgroundImage = 'url("data:image/svg+xml,' + encodeURIComponent(ICON) + '")'; el.style.transform = `${fc.css} translateZ(${H}px)`;
+  for (let j = 1; j >= -1; j--) for (let i = -1; i <= 1; i++) {
+   const c = document.createElement('i'); if (i === 0 && j === 0) { c.className = 'c'; c.innerHTML = fc.name; }
+   if (fc.k !== 'bot') { const d = [0, 1, 2].map(a => fc.n[a] + i * fc.r[a] + j * fc.u[a]);
+    // centro de cara = vista nombrada del proyecto; esquina superior sureste = isométrica oficial; el resto, vistas por dirección
+    const named = i === 0 && j === 0 && fc.view ? fc.view : (d[0] > 0 && d[1] > 0 && d[2] > 0 ? 'iso' : null);
+    c.title = named ? NOMBRE[named] : vistaNombre(d); c.onclick = () => named ? vista(named) : ir(d, c.title); }
+   el.appendChild(c); }
+  cube.appendChild(el); });
+ function vistaNombre(d) { if (d[1] > 0 && Math.abs(d[0]) + Math.abs(d[2]) === 2) return 'Isométrica ' + [d[2] < 0 ? 'noroeste' : 'suroeste', d[2] < 0 ? 'noreste' : 'sureste'][d[0] > 0 ? 1 : 0].replace(/^/, ''); const ns = d[2] < 0 ? 'norte' : d[2] > 0 ? 'sur' : '', eo = d[0] > 0 ? 'este' : d[0] < 0 ? 'oeste' : '';
+  const h = [ns, eo].filter(Boolean).join('-'); return d[1] > 0 && !h ? 'Vista superior' : 'Vista ' + (d[1] > 0 ? 'superior ' : '') + h; }
+
+ // ── ir a una vista: dirección desde el centro del proyecto; nunca por debajo del suelo (elevación mínima 22°)
+ function ir(d, nombre) {
+  const hz = Math.hypot(d[0], d[2]); setLbl(nombre);
+  if (hz < 1e-6) { core.flyTo(V.top.pos, V.top.tgt, 1.2); return; }
+  const el = Math.max(22 * Math.PI / 180, Math.atan2(d[1], hz)), az = Math.atan2(d[0], d[2]), r = dIso;
+  core.flyTo([tgt[0] + r * Math.cos(el) * Math.sin(az), tgt[1] + r * Math.sin(el), tgt[2] + r * Math.cos(el) * Math.cos(az)], tgt, 1.2);
+ }
+ // vistas nombradas: las cuatro oficiales del núcleo (iso, top, avenida, escuela) y «desde el sendero» (inicio sur del sendero x = 22, mirando al gazebo)
+ const W = (x, y, h) => [x, h, -y];
+ function vista(k) { setLbl(NOMBRE[k]); if (k === 'sendero') core.flyTo(W(22, 6, 19), W(22, 62, 0), 1.2); else core.setView(k, 1.2); }
+ function setLbl(t) { $('vlbl').textContent = t || ''; }
+ $('homeb').onclick = () => { vista('iso'); $('homeb').blur(); };
+
+ // ── brújula del anillo y sincronía del cubo con la cámara en cada cuadro
+ const ell = $('ell'), CARD = [['N', [0, -1]], ['E', [1, 0]], ['S', [0, 1]], ['O', [-1, 0]]].map(([t, v]) => { const b = document.createElement('b'); b.textContent = t; $('card').appendChild(b); return [b, v]; });
+ (function sync() {
+  const t = ctl.target, p = cam.position, dx = p.x - t.x, dy = p.y - t.y, dz = p.z - t.z;
+  const az = Math.atan2(dx, dz), el = Math.atan2(dy, Math.hypot(dx, dz));
+  // en pantallas verticales (teléfono) la cámara se aleja para encuadrar el terreno: la niebla se aleja con ella para no velar el proyecto
+  const fg = core.scene.fog; if (fg) { const dist = Math.hypot(dx, dy, dz); fg.near = Math.max(160, dist * 1.15); fg.far = Math.max(560, dist * 4); }
+  cube.style.transform = `rotateX(${-el}rad) rotateY(${-az}rad)`;
+  const se = Math.sin(el), cy = 90 + H * Math.cos(el), R = 78;   // anillo-brújula a la altura de la base del cubo
+  ell.setAttribute('cy', cy); ell.setAttribute('ry', Math.max(1, R * se));
+  CARD.forEach(([b, v]) => { const x = v[0] * Math.cos(az) - v[1] * Math.sin(az), z = v[0] * Math.sin(az) + v[1] * Math.cos(az);
+   b.style.left = (90 + R * x) + 'px'; b.style.top = (cy + R * z * se) + 'px'; b.style.opacity = z < -.3 ? .3 : 1; });
+  requestAnimationFrame(sync); })();
+ addEventListener('keydown', e => { if (e.code === 'Escape' || e.code === 'Home') vista('iso'); });
+ core.renderer.domElement.addEventListener('pointerdown', () => setLbl('')); core.renderer.domElement.addEventListener('wheel', () => setLbl(''), { passive: true });
+ core.setView('iso', 0); setLbl(NOMBRE.iso);
+});
+</script></body></html>
