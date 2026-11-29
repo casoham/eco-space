@@ -135,18 +135,10 @@ sub,sup{font-size:.62em;line-height:0}
 @keyframes cae{0%{opacity:0;transform:translateY(-170px);animation-timing-function:cubic-bezier(.5,0,.85,.5)}50%{opacity:1;transform:translateY(0);animation-timing-function:ease-out}66%{transform:translateY(-10px);animation-timing-function:ease-in}82%{transform:translateY(0);animation-timing-function:ease-out}91%{transform:translateY(-3px);animation-timing-function:ease-in}100%{opacity:1;transform:none}}
 
 /* 5 · maqueta */
-#s5 .grad{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,10,.94) 0%,rgba(11,11,10,.75) 30%,rgba(11,11,10,.15) 62%,rgba(11,11,10,0) 80%),linear-gradient(0deg,rgba(11,11,10,.6),rgba(11,11,10,0) 40%),linear-gradient(180deg,rgba(11,11,10,.5),rgba(11,11,10,0) 22%)}
-#s5 .foto img{filter:brightness(.88) contrast(1.05)}
-#s5 .foto{position:absolute;inset:0;overflow:hidden;opacity:0;transform:scale(1.03);transition:opacity 1.2s var(--ease) .1s,transform 1.4s var(--ease) .1s}
-#s5.on .foto{opacity:1;transform:none}
-#s5 .foto img{display:block;width:100%;height:100%;object-fit:cover}
-#s5.on[data-p="1"] .foto{opacity:.12}
 #s5 .tit{position:absolute;left:120px;bottom:200px;max-width:980px}
 #s5 .sub{position:absolute;left:120px;bottom:100px;font:500 48px/1.1 var(--f);letter-spacing:-.02em;color:#dedcd4}
 
 /* 6 · cierre */
-#s5 .grad{transition:background-color 1.2s var(--ease)}
-#s5[data-p="1"] .grad{background-color:rgba(11,11,10,.9)}
 #s5.on[data-p="1"] .e{opacity:0;transform:translateY(-24px)}
 #s5 .fin{position:absolute;inset:0;z-index:3}
 #s5 .fin .tit{position:absolute;left:0;right:0;top:96px;text-align:center;font-size:80px;max-width:none}
@@ -168,6 +160,15 @@ body:hover #ayuda{opacity:.9}
 #atras{left:0}#adelante{right:0}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;transition-delay:0ms!important;animation:none!important}}
 .quieto *{transition:none!important;animation:none!important}
+/* 5 · la foto vive fuera del escenario para llenar toda la ventana, sin barras */
+#fondo5{position:fixed;inset:0;z-index:0;opacity:0;pointer-events:none;transition:opacity .9s var(--ease);background:#0b0b0a}
+#fondo5 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.9) contrast(1.05);transform:scale(1);transition:transform 20s linear,opacity 1.2s var(--ease)}
+#fondo5 i{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,10,.72) 0%,rgba(11,11,10,.35) 32%,rgba(11,11,10,0) 55%),linear-gradient(0deg,rgba(11,11,10,.55),rgba(11,11,10,0) 38%);transition:background-color 1.2s var(--ease)}
+body.en5 #fondo5{opacity:1}body.en5 #fondo5 img{transform:scale(1.05)}
+body.en5.qr5 #fondo5 img{opacity:.12}body.en5.qr5 #fondo5 i{background-color:rgba(11,11,10,.6)}
+body.en5 #esc{background:transparent}
+#esc{z-index:1}
+#s5 .tit,#s5 .sub{text-shadow:0 2px 24px rgba(0,0,0,.55)}
 </style>
 </head>
 <body>
@@ -176,6 +177,7 @@ body:hover #ayuda{opacity:.9}
   <pattern id="corcho" patternUnits="userSpaceOnUse" width="800" height="880"><image href="recursos/corcho_textura.jpg" width="800" height="880" preserveAspectRatio="none"/></pattern>
 </defs></svg>
 
+<div id="fondo5" aria-hidden="true"><img src="recursos/maqueta_planta.jpg" alt=""><i></i></div>
 <div id="esc" class="sinmarca">
 
 <!-- 1 -->
@@ -224,8 +226,6 @@ body:hover #ayuda{opacity:.9}
 
 <!-- 5 -->
 <section id="s5" data-pasos="1" data-nota="Gisela · 0:45. Señalar la maqueta. Cierre y llamado a la acción (lo escribe Gisela). Clic: aparece el QR; dejarlo en pantalla durante las preguntas.">
-  <div class="foto"><div class="kb"><img src="recursos/maqueta_planta.jpg" alt="Maqueta terminada vista desde arriba"></div></div>
-  <div class="grad"></div>
   <h2 class="tit e" style="--d:200ms">Así se ve a escala 1:200</h2>
   <div class="sub e" style="--d:600ms">90 piezas impresas en 3D</div>
   <div class="fin" data-desde="1">
@@ -316,6 +316,7 @@ function contar(sec) { sec.querySelectorAll('[data-contar]').forEach(el => { if 
   (function st(t) { const p = Math.min(1, Math.max(0, (t - t0) / D)); el.textContent = fmt(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(st); })(t0); }); }
 function aplicarPaso(sec) {
   sec.dataset.p = paso;
+  document.body.classList.toggle('en5', sec.id === 's5'); document.body.classList.toggle('qr5', sec.id === 's5' && paso >= 1);
   sec.querySelectorAll('[data-desde]').forEach(el => el.classList.toggle('vis', +el.dataset.desde <= paso));
   sec.querySelectorAll('[data-g]').forEach(el => el.classList.toggle('go', +el.dataset.g <= paso));
   esc.classList.toggle('sinmarca', sec.id === 's1' && paso === 0);
