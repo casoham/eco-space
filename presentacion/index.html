@@ -13,14 +13,14 @@
 :root{--blanco:#0b0b0a;--papel:#191918;--negro:#f4f3ee;--gris:#a9a69d;--linea:#2d2d2a;--corcho:#b98a5a;--terracota:#b8653f;--verde:#2fb45a;
   --f:"Archivo","Segoe UI",Arial,sans-serif;--m:"IBM Plex Mono",Consolas,monospace;--ease:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-font-smoothing:antialiased;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0b0b0a;overflow:hidden;-webkit-font-smoothing:antialiased;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #gira{position:fixed;inset:0;z-index:50;display:none;place-content:center;justify-items:center;gap:22px;background:rgba(11,11,10,.88);color:#f4f3ee;font:600 22px/1.3 Archivo,Arial,sans-serif;text-align:center;padding:24px}
 #gira svg{width:64px;height:64px;animation:gira 2.4s ease-in-out infinite}
 #gira small{font:500 13px/1.4 'IBM Plex Mono',monospace;color:#9b988f;letter-spacing:.06em}
 @keyframes gira{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
 @media (orientation:portrait) and (pointer:coarse){#gira.on{display:grid}}
 @media (hover:none){#ayuda{display:none}}
-#esc{word-spacing:.05em;position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--blanco);color:var(--negro);font-family:var(--f);overflow:hidden}
+#esc{word-spacing:.05em;position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:transparent;color:var(--negro);font-family:var(--f);overflow:visible;--ox:0px;--oy:0px}
 section{position:absolute;inset:0;visibility:hidden}
 section.on{visibility:visible}
 section:not(.on) *{transition:none!important}
@@ -53,7 +53,7 @@ section.on .trazo:not(.paso),section.on .trazo.paso.go{stroke-dashoffset:0}
 section.on .llena:not(.paso),section.on .llena.paso.go{opacity:1}
 
 /* 1 · ubicación */
-#s1 .foto{position:absolute;inset:0;opacity:0;transition:opacity 2s ease}
+#s1 .foto{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 2s ease}
 #s1[data-p="1"] .foto{opacity:1}
 #s1 .foto img{filter:grayscale(1) invert(1) brightness(.95) contrast(1.1)}
 #s1 .grad{background:linear-gradient(0deg,rgba(11,11,10,.94) 0%,rgba(11,11,10,.62) 30%,rgba(11,11,10,.15) 58%,rgba(11,11,10,.3) 100%)}
@@ -148,7 +148,7 @@ sub,sup{font-size:.62em;line-height:0}
 #s5 .url{position:absolute;left:0;right:0;bottom:66px;text-align:center;font:500 40px/1 var(--m);letter-spacing:.02em}
 
 /* velo de corcho */
-#velo{position:absolute;inset:0;z-index:20;pointer-events:none;transform:translateY(102%);background:var(--corcho) url(recursos/corcho_textura.jpg) center/560px}
+#velo{position:absolute;inset:calc(-1*var(--oy)) calc(-1*var(--ox));z-index:20;pointer-events:none;transform:translateY(102%);background:var(--corcho) url(recursos/corcho_textura.jpg) center/560px}
 #velo::after{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent)}
 
 /* notas y ayudas */
@@ -169,6 +169,13 @@ body.en5.qr5 #fondo5 img{opacity:.12}body.en5.qr5 #fondo5 i{background-color:rgb
 body.en5 #esc{background:transparent}
 #esc{z-index:1}
 #s5 .tit,#s5 .sub{text-shadow:0 2px 24px rgba(0,0,0,.55)}
+/* fondos que llenan toda la ventana aunque no sea 16:9 */
+.lleno,#s2 video{position:absolute;left:calc(-1*var(--ox));right:calc(-1*var(--ox));top:calc(-1*var(--oy));bottom:calc(-1*var(--oy));width:auto;height:auto}
+#s2 video{width:calc(100% + 2*var(--ox));height:calc(100% + 2*var(--oy))}
+#s2 .gt{top:calc(-1*var(--oy));left:calc(-1*var(--ox));right:calc(-1*var(--ox));height:calc(460px + var(--oy))}
+#s2 .gb,#s2 .pista,#s2 .prog{left:calc(-1*var(--ox));right:calc(-1*var(--ox));bottom:calc(-1*var(--oy))}
+#s2 .gb{height:calc(520px + var(--oy))}
+#s1 .foto::after{content:"";position:absolute;inset:0;background:#0b0b0a;mix-blend-mode:lighten;pointer-events:none}
 </style>
 </head>
 <body>
@@ -308,7 +315,8 @@ document.querySelectorAll('.trazo').forEach(p => p.style.setProperty('--L', Math
 // ── motor
 const esc = $('esc'), secs = [...esc.querySelectorAll('section')], velo = $('velo'), notas = $('notas'), vid = $('vid');
 let cur = -1, paso = 0, ocupado = false;
-const ajustar = () => { const vv = window.visualViewport, W = vv ? vv.width : innerWidth, H = vv ? vv.height : innerHeight, s = Math.min(W / 1920, H / 1080); esc.style.transform = `scale(${s}) translate(-50%,-50%)`; };
+const ajustar = () => { const vv = window.visualViewport, W = vv ? vv.width : innerWidth, H = vv ? vv.height : innerHeight, s = Math.min(W / 1920, H / 1080);
+  esc.style.setProperty('--ox', Math.ceil((W / s - 1920) / 2 + 2) + 'px'); esc.style.setProperty('--oy', Math.ceil((H / s - 1080) / 2 + 2) + 'px'); esc.style.transform = `scale(${s}) translate(-50%,-50%)`; };
 addEventListener('resize', ajustar); addEventListener('orientationchange', () => setTimeout(ajustar, 250)); if (window.visualViewport) visualViewport.addEventListener('resize', ajustar); ajustar();
 function contar(sec) { sec.querySelectorAll('[data-contar]').forEach(el => { if (el.closest('[data-desde]') && !el.closest('[data-desde]').classList.contains('vis')) return; if (el.dataset.hecho) return; el.dataset.hecho = 1;
   const n = +el.dataset.contar, dec = +(el.dataset.dec || 0), miles = 'miles' in el.dataset, fmt = v => { let s = (dec ? (v / 10 ** dec).toFixed(dec) : Math.round(v) + ''); return miles ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : s; };
