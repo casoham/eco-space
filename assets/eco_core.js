@@ -124,11 +124,11 @@ function init(host, opt = {}) {
   const ex = (pts, h, c, y0 = 0, o = {}) => { const g = new T.ExtrudeGeometry(new T.Shape(pts.map(q => new T.Vector2(q[0], q[1]))), { depth: h, bevelEnabled: false }), a = g.attributes.position;
     for (let i = 0; i < a.count; i++) a.setXYZ(i, a.getX(i), a.getZ(i) + y0, -a.getY(i)); g.computeVertexNormals();
     const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: col(c), roughness: o.r ?? 1, side: T.DoubleSide })); m.castShadow = m.receiveShadow = true; return m; };
-  grp.contexto.add(ex(E.ctx.avenida, .08, HUM ? '#45474a' : '#2a2a2a', -.5, { r: .95 }), ex(E.ctx.escuela, 7, HUM ? '#d6d0c4' : '#3a3a38'), ex(E.ctx.parada, 2.6, '#3b6ea5'));
+  grp.contexto.add(ex(E.ctx.avenida, .08, HUM ? '#45474a' : '#2a2a2a', -.5, { r: .95 }), ex(E.ctx.escuela, 7, HUM ? '#d6d0c4' : '#3a3a38'));
   const cen = a => a.reduce((s, q) => [s[0] + q[0] / a.length, s[1] + q[1] / a.length], [0, 0]);
   const cE = cen(E.ctx.escuela), cP = cen(E.ctx.parada);
   const add = (g, t, x, y, h, s = 3, o) => { const sp = sprite(t, s, o); sp.position.copy(W(x, y, h)); g.add(sp); return sp; };
-  add(grp.etiquetasCtx, 'Avenida (7 m)\nesquemática', 5, 7.5, 3, 3); add(grp.etiquetasCtx, 'Escuela (fondo 8 m)\nesquemática', cE[0], cE[1], 10, 3); add(grp.etiquetasCtx, 'Parada\n4 × 1.5 m', cP[0], cP[1], 4, 2.6);
+  add(grp.etiquetasCtx, 'Avenida (7 m)\nesquemática', 5, 7.5, 3, 3); add(grp.etiquetasCtx, 'Escuela (fondo 8 m)\nesquemática', cE[0], cE[1], 10, 3);
   // ── etiquetas de zonas y accesos
   const Z = E.zonas; const zl = { 1: [E.gz[0] + 9.5, E.gz[1] + 1], 2: [E.car[0] + 4, E.car[1] - 9], 4: [24, 33], 6: [10, 62] };
   for (const k in zl) add(grp.etiquetas, `ZONA ${k} · ${Z[k].n}`, zl[k][0], zl[k][1], 7, 3, { bg: 'rgba(11,11,11,.8)' });

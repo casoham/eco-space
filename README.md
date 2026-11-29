@@ -1,6 +1,6 @@
 # Eco Space · Distrito de Movilidad Verde
 
-Sitio del proyecto PBL 3 Ciudad (MAT2001 Cálculo Integral, Sección G3): un parque lineal con ciclovía y plaza cultural, trazado entre dos curvas y construido como maqueta a escala 1:200.
+Sitio del proyecto PBL 3 Ciudad (MAT2001 Cálculo Integral, Sección G3): un parque lineal con ciclovía y plaza cultural, trazado entre una curva y una recta y construido como maqueta a escala 1:200.
 
 - **Sitio:** `index.html`
 - **Modelo 3D interactivo:** `EcoSpace_Modelo_3D.html` (three.js, funciona en celular)
